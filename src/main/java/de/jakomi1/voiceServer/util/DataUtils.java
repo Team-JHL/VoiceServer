@@ -267,8 +267,14 @@ public class DataUtils {
         PermissionAttachment att = permissionAttachments.remove(player.getUniqueId());
         if (att != null) {
             try {
-                player.removeAttachment(att);
-                debugLog("Removed permission attachment for " + player.getName());
+                if (att.getPermissible() == player) {
+                    player.removeAttachment(att);
+                    debugLog("Removed permission attachment for " + player.getName());
+                } else {
+                    debugLog("Skipped removing attachment: attachment not attached to current player instance for " + player.getName());
+                }
+            } catch (IllegalArgumentException e) {
+                debugLog("Attachment already detached or not owned by player " + player.getName() + ": " + e.getMessage());
             } catch (Exception e) {
                 plugin.getLogger().warning("Failed to remove permission attachment for " + player.getName() + ": " + e.getMessage());
             }

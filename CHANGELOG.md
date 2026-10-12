@@ -1,3 +1,7 @@
+## 1.4.12
+- fixed "Failed to remove permission attachment" warning on permission reload/join
+- improved attachment cleanup to avoid removing attachments from different player instances
+
 ## 1.4.11
 - removed unused code
 
