@@ -42,7 +42,7 @@ public class VoiceServer extends JavaPlugin implements VoicechatPlugin, CommandE
 
         BukkitVoicechatService service = getServer().getServicesManager().load(BukkitVoicechatService.class);
         if (service == null) {
-            getLogger().warning("[VoiceServer] Voice chat service not found. Plugin disabled.");
+            getLogger().warning("Voice chat service not found -> Plugin disabled");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }

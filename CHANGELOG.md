@@ -1,3 +1,6 @@
+## 1.4.13
+- added 26.4 support
+
 ## 1.4.12
 - fixed "Failed to remove permission attachment" warning on permission reload/join
 - improved attachment cleanup to avoid removing attachments from different player instances
